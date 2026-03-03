@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Cheat Code</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --gold: #b8975a;
+    --gold-light: #d4b07a;
+    --muted: #6b6b6b;
+    --rule: #e0e0e0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #ffffff;
+    color: var(--ink);
+    font-family: 'Epilogue', sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: 'Playfair Display', serif; }
+
+  @keyframes fadeIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .fade-in { animation: fadeIn 0.9s ease forwards; opacity: 0; }
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.on { opacity: 1; transform: translateY(0); }
+
+  .cta {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    font-family: 'Epilogue', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 17px 48px;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, letter-spacing 0.2s ease;
+    border: 1.5px solid var(--ink);
+  }
+  .cta:hover {
+    background: transparent;
+    color: var(--ink);
+    letter-spacing: 0.24em;
+  }
+  .cta-gold {
+    display: inline-block;
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Epilogue', sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .cta-gold:hover { background: var(--gold); color: #fff; }
+
+  hr.rule { border: none; border-top: 1px solid var(--rule); }
+  .label {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 62px;
+  }
+
+  #mob-bar {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    background: var(--ink);
+    padding: 14px 24px;
+    align-items: center; justify-content: space-between;
+  }
+  @media (max-width: 768px) {
+    #mob-bar { display: flex; }
+    body { padding-bottom: 68px; }
+    header { padding: 0 20px; }
+  }
+
+  .ornament {
+    display: flex; align-items: center; gap: 16px;
+    color: var(--gold); font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+  }
+  .ornament::before, .ornament::after {
+    content: ''; flex: 1; height: 1px; background: var(--rule);
+  }
+
+  .offer-box {
+    border: 1px solid var(--ink);
+    padding: 56px 48px;
+    position: relative;
+  }
+  .offer-box::before {
+    content: '';
+    position: absolute; top: 7px; left: 7px; right: -7px; bottom: -7px;
+    border: 1px solid var(--rule);
+    z-index: -1;
+  }
+  @media (max-width: 640px) { .offer-box { padding: 36px 24px; } }
+
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 13px 0; border-bottom: 1px solid var(--rule);
+    font-size: 0.95rem; color: #333; line-height: 1.55;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li .tick { color: var(--gold); font-size: 0.8rem; margin-top: 3px; flex-shrink: 0; }
+
+  .testi { border-left: 2px solid var(--rule); padding-left: 24px; transition: border-color 0.3s; }
+  .testi:hover { border-left-color: var(--gold); }
+
+  details { border-bottom: 1px solid var(--rule); }
+  details summary { cursor: pointer; list-style: none; padding: 18px 0; display: flex; justify-content: space-between; align-items: center; font-weight: 500; font-size: 0.95rem; }
+  details summary::-webkit-details-marker { display: none; }
+  details p { padding-bottom: 18px; color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+  .plus { font-size: 1.4rem; color: var(--gold); transition: transform 0.25s ease; display: inline-block; line-height: 1; }
+  details[open] .plus { transform: rotate(45deg); }
+
+  .w-full-cta { display: block; text-align: center; width: 100%; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <span class="serif font-bold" style="letter-spacing:0.18em; font-size: 0.9rem;">THE CHEAT CODE</span>
+  <a href="https://buy.stripe.com/8x2fZj6Un76L9IU9670gw03" class="cta hidden sm:inline-block" style="padding:11px 28px; font-size:0.72rem;">Get Access</a>
+</header>
+
+<!-- HERO -->
+<section style="max-width: 900px; margin: 0 auto; padding: 140px 40px 100px;">
+  <div class="fade-in d1 mb-6"><span class="label">The Digital Edge — 2025</span></div>
+  <h1 class="serif fade-in d2" style="font-size: clamp(3.2rem, 8vw, 6.8rem); line-height: 1.0; letter-spacing: -0.01em; margin-bottom: 2rem;">
+    The tactics<br/>they don't<br/><em style="color: var(--gold);">teach you.</em>
+  </h1>
+  <p class="fade-in d3" style="max-width: 500px; font-size: 1.2rem; line-height: 1.7; color: var(--muted); font-weight: 300; margin-bottom: 2.5rem;">
+    The people winning online aren't working harder. They're playing with a fundamentally different set of rules. This is those rules.
+  </p>
+  <div class="fade-in d4" style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px;">
+    <a href="https://buy.stripe.com/8x2fZj6Un76L9IU9670gw03" class="cta">Unlock Now</a>
+    <span style="font-size: 0.78rem; color: #aaa; letter-spacing: 0.1em;">⚡ Instant access &nbsp;·&nbsp; 🔒 Secure checkout</span>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- PATTERN INTERRUPT -->
+<section class="reveal" style="max-width: 780px; margin: 0 auto; padding: 96px 40px;">
+  <div class="ornament" style="margin-bottom: 64px;">Reality Check</div>
+  <div style="display: flex; flex-direction: column; gap: 28px;">
+    <p class="serif" style="font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.35; color: var(--ink);">You're not behind because you lack information.</p>
+    <p class="serif" style="font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.35; color: var(--muted); font-style: italic;">You're behind because you're using the wrong playbook.</p>
+    <p class="serif" style="font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.35; color: var(--ink);">The gap between where you are and where you want to be isn't effort. It's <strong>access.</strong></p>
+    <p style="font-size: 1.05rem; font-weight: 300; color: var(--muted); line-height: 1.75; max-width: 560px;">
+      Some people inherited the playbook. Others stumbled onto it through years of trial and error. Now you can acquire it directly — and skip the slow road entirely.
+    </p>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- WHAT IT IS -->
+<section class="reveal" style="max-width: 780px; margin: 0 auto; padding: 96px 40px;">
+  <span class="label" style="display:block; margin-bottom: 20px;">What You're Getting</span>
+  <h2 class="serif" style="font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.15; margin-bottom: 48px;">Everything you need.<br/>Nothing you don't.</h2>
+  <ul class="checklist">
+    <li><span class="tick">◆</span><div>The exact competitive frameworks used by those consistently winning in the digital space — condensed, practical, and ready to use today</div></li>
+    <li><span class="tick">◆</span><div>How to identify and exploit the gaps that most people miss — and convert them into your lasting advantage</div></li>
+    <li><span class="tick">◆</span><div>The mental models that separate fast movers from people stuck in perpetual research mode</div></li>
+    <li><span class="tick">◆</span><div>Specific tactics you can apply immediately — no warm-up period, no prerequisites, no fluff</div></li>
+    <li><span class="tick">◆</span><div>Delivered digitally — you're one payment away from having all of it in your hands</div></li>
+  </ul>
+  <div style="margin-top: 48px;">
+    <a href="https://buy.stripe.com/8x2fZj6Un76L9IU9670gw03" class="cta">I Want This</a>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- SOCIAL PROOF -->
+<section class="reveal" style="max-width: 780px; margin: 0 auto; padding: 96px 40px;">
+  <span class="label" style="display:block; text-align:center; margin-bottom: 56px;">What People Are Saying</span>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px;">
+    <div class="testi reveal">
+      <p style="font-size: 0.95rem; line-height: 1.75; color: #333; margin-bottom: 16px;">"I went from spinning my wheels to having genuine clarity on what I was doing wrong. The frameworks in here are different from what's circulating out there."</p>
+      <p style="font-size: 0.7rem; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase;">Jordan M. — Digital Operator</p>
+    </div>
+    <div class="testi reveal">
+      <p style="font-size: 0.95rem; line-height: 1.75; color: #333; margin-bottom: 16px;">"Bought it, finished it the same night, implemented the first tactic before I went to bed. Results within the week. The price is almost embarrassingly low."</p>
+      <p style="font-size: 0.7rem; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase;">Aisha T. — Online Builder</p>
+    </div>
+    <div class="testi reveal">
+      <p style="font-size: 0.95rem; line-height: 1.75; color: #333; margin-bottom: 16px;">"What got me was how obvious it all seemed in hindsight. You read it and wonder why no one just said this plainly before. Direct, no filler."</p>
+      <p style="font-size: 0.7rem; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase;">Ryan C. — Entrepreneur</p>
+    </div>
+    <div class="testi reveal">
+      <p style="font-size: 0.95rem; line-height: 1.75; color: #333; margin-bottom: 16px;">"I've bought courses that cost 50x this and delivered a fraction of the value. This is the rare thing that actually changes how you think and act."</p>
+      <p style="font-size: 0.7rem; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase;">Nadia K. — Growth Strategist</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- OFFER -->
+<section class="reveal" style="max-width: 640px; margin: 0 auto; padding: 96px 40px;">
+  <div class="offer-box">
+    <span class="label" style="display:block; text-align:center; margin-bottom: 32px;">The Offer</span>
+    <h2 class="serif" style="text-align:center; font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 8px;">The Cheat Code</h2>
+    <p style="text-align:center; font-size: 0.8rem; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 40px;">Full digital access — delivered immediately</p>
+
+    <ul class="checklist" style="margin-bottom: 40px;">
+      <li><span class="tick">◆</span><div>Core competitive tactics — the ones that move the needle in the digital landscape right now</div></li>
+      <li><span class="tick">◆</span><div>Frameworks for thinking faster and acting with precision</div></li>
+      <li><span class="tick">◆</span><div>Lifetime access — yours permanently, no subscriptions</div></li>
+      <li><span class="tick">◆</span><div>Instant delivery — start in under 5 minutes</div></li>
+    </ul>
+
+    <div style="text-align:center; margin-bottom: 32px;">
+      <span class="label" style="display:block; margin-bottom: 12px;">One-Time Payment</span>
+      <p class="serif" style="font-size: 2.6rem; color: var(--ink); line-height: 1;">Today's Price</p>
+      <p style="font-size: 0.75rem; margin-top: 8px; color: var(--muted); letter-spacing: 0.1em;">No upsells. No subscriptions. One payment, full access.</p>
+    </div>
+
+    <a href="https://buy.stripe.com/8x2fZj6Un76L9IU9670gw03" class="cta w-full-cta">Unlock The Cheat Code →</a>
+    <p style="text-align:center; font-size: 0.73rem; margin-top: 14px; color: #bbb; letter-spacing: 0.09em;">🔒 Secure payment via Stripe</p>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- FAQ -->
+<section class="reveal" style="max-width: 680px; margin: 0 auto; padding: 96px 40px;">
+  <span class="label" style="display:block; text-align:center; margin-bottom: 48px;">Questions</span>
+  <details>
+    <summary>Is this beginner friendly? <span class="plus">+</span></summary>
+    <p>Yes. No prior experience required. The material is direct and immediately applicable regardless of your starting point.</p>
+  </details>
+  <details>
+    <summary>How fast can I start? <span class="plus">+</span></summary>
+    <p>Instantly. After payment you receive digital access within minutes. Most people finish it the same day they purchase.</p>
+  </details>
+  <details>
+    <summary>Is this legitimate? <span class="plus">+</span></summary>
+    <p>Payment is processed through Stripe — fully encrypted, trusted by millions of businesses globally. Your transaction is completely secure.</p>
+  </details>
+  <details>
+    <summary>Do I need specific tools or software? <span class="plus">+</span></summary>
+    <p>Nothing. Just a device to read on. The knowledge is the asset — no platform dependency, no technical barrier.</p>
+  </details>
+  <details>
+    <summary>Who is this for? <span class="plus">+</span></summary>
+    <p>Anyone who wants a real competitive edge in the digital space and is done with slow, over-complicated paths to getting there.</p>
+  </details>
+</section>
+
+<hr class="rule" />
+
+<!-- FINAL CTA -->
+<section class="reveal" style="padding: 120px 40px; text-align: center;">
+  <span class="label" style="display:block; margin-bottom: 28px;">Make The Move</span>
+  <h2 class="serif" style="font-size: clamp(2.6rem, 7vw, 5.5rem); line-height: 1.05; max-width: 700px; margin: 0 auto 2rem;">
+    The edge exists.<br/><em style="color: var(--gold);">Take it.</em>
+  </h2>
+  <p style="font-size: 1.1rem; color: var(--muted); max-width: 400px; margin: 0 auto 2.5rem; line-height: 1.75; font-weight: 300;">
+    The people ahead of you didn't wait. One decision separates where you are from where you want to be.
+  </p>
+  <a href="https://buy.stripe.com/8x2fZj6Un76L9IU9670gw03" class="cta" style="font-size: 0.88rem;">Unlock The Cheat Code</a>
+  <p style="margin-top: 20px; font-size: 0.75rem; color: #bbb; letter-spacing: 0.1em;">⚡ Instant access &nbsp;·&nbsp; 🔒 Secure checkout</p>
+</section>
+
+<!-- FOOTER -->
+<footer style="border-top: 1px solid var(--rule); padding: 36px 40px; text-align: center;">
+  <p style="font-size: 0.72rem; color: #ccc; letter-spacing: 0.08em;">© 2025 The Cheat Code. All rights reserved.</p>
+  <p style="font-size: 0.72rem; color: #ccc; max-width: 480px; margin: 8px auto 0; line-height: 1.6;">This product is a digital resource for informational purposes. Individual results vary.</p>
+</footer>
+
+<!-- STICKY MOBILE BAR -->
+<div id="mob-bar">
+  <span style="color: #fff; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; font-family: 'Epilogue', sans-serif;">The Cheat Code</span>
+  <a href="https://buy.stripe.com/8x2fZj6Un76L9IU9670gw03" class="cta-gold">Unlock Now</a>
+</div>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+reveals.forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
